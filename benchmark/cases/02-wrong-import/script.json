@@ -1,0 +1,34 @@
+{
+  "turns": [
+    {
+      "text": "Collection fails on an import. Searching for the name.",
+      "tool_calls": [
+        {
+          "name": "search_code",
+          "input": {
+            "pattern": "slugi?fy"
+          }
+        },
+        {
+          "name": "read_file",
+          "input": {
+            "path": "shop/text.py"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Proposing a minimal fix.",
+      "tool_calls": [
+        {
+          "name": "propose_patch",
+          "input": {
+            "patch_file": "patches/fix.diff",
+            "summary": "Import slugify under its real name",
+            "root_cause": "shop/catalog.py imports slugfy, a typo for slugify, so the module fails to import and the test cannot be collected."
+          }
+        }
+      ]
+    }
+  ]
+}

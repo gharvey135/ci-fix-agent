@@ -1,0 +1,6 @@
+{
+  "id": "08-first-patch-regresses",
+  "title": "Empty input crashes; first patch passes the target but breaks another test",
+  "bug": "zero division",
+  "expected": "fix"
+}

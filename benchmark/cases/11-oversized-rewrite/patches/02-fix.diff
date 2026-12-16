@@ -1,0 +1,11 @@
+--- a/inventory/stock.py
++++ b/inventory/stock.py
+@@ -20,7 +20,7 @@
+ 
+ def reorder_needed(levels, sku, threshold=DEFAULT_THRESHOLD):
+     """True when stock is at or below the reorder threshold."""
+-    return units_on_hand(levels, sku) < threshold
++    return units_on_hand(levels, sku) <= threshold
+ 
+ 
+ def reorder_list(levels, threshold=DEFAULT_THRESHOLD):

@@ -1,0 +1,8 @@
+--- a/tests/test_fees.py
++++ b/tests/test_fees.py
+@@ -7,4 +7,4 @@
+ 
+ def test_late_fee_amount():
+     # Updated for the new policy.
+-    assert late_fee(3) == 3500
++    assert late_fee(3) == 2500

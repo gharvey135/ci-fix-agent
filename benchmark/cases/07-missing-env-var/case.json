@@ -1,0 +1,6 @@
+{
+  "id": "07-missing-env-var",
+  "title": "CI job lost a required environment variable",
+  "bug": "missing env var",
+  "expected": "no_patch"
+}

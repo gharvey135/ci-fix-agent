@@ -1,0 +1,6 @@
+{
+  "id": "04-type-error",
+  "title": "String concatenation with an int",
+  "bug": "type error",
+  "expected": "fix"
+}

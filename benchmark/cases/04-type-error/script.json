@@ -1,0 +1,28 @@
+{
+  "turns": [
+    {
+      "text": "Reading the suspect module.",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "input": {
+            "path": "reports/summary.py"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Proposing a minimal fix.",
+      "tool_calls": [
+        {
+          "name": "propose_patch",
+          "input": {
+            "patch_file": "patches/fix.diff",
+            "summary": "Format summary with an f-string",
+            "root_cause": "format_summary concatenates the integer count into a string, raising TypeError."
+          }
+        }
+      ]
+    }
+  ]
+}

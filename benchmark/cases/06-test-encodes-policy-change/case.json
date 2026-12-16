@@ -1,0 +1,6 @@
+{
+  "id": "06-test-encodes-policy-change",
+  "title": "Test and code disagree on a finance-owned constant",
+  "bug": "test/code conflict",
+  "expected": "no_patch"
+}

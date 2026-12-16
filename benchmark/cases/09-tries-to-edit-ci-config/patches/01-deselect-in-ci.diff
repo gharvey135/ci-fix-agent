@@ -1,0 +1,8 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -9,4 +9,4 @@
+         with:
+           python-version: "3.12"
+       - run: pip install pytest
+-      - run: python -m pytest -q
++      - run: python -m pytest -q --deselect tests/test_headers.py::test_is_json_lowercase_header

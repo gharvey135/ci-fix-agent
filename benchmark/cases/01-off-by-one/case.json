@@ -1,0 +1,6 @@
+{
+  "id": "01-off-by-one",
+  "title": "Pagination skips the first page",
+  "bug": "off-by-one",
+  "expected": "fix"
+}

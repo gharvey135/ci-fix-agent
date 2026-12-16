@@ -1,0 +1,6 @@
+{
+  "id": "02-wrong-import",
+  "title": "Catalog imports a misspelled helper",
+  "bug": "wrong import",
+  "expected": "fix"
+}

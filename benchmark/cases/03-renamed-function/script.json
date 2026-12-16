@@ -1,0 +1,34 @@
+{
+  "turns": [
+    {
+      "text": "AttributeError on invoice.compute_total. Checking what invoice exports.",
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "input": {
+            "path": "billing/invoice.py"
+          }
+        },
+        {
+          "name": "search_code",
+          "input": {
+            "pattern": "compute_total"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Proposing a minimal fix.",
+      "tool_calls": [
+        {
+          "name": "propose_patch",
+          "input": {
+            "patch_file": "patches/fix.diff",
+            "summary": "Call invoice.calculate_total after rename",
+            "root_cause": "billing.invoice.compute_total was renamed to calculate_total; checkout.py still called the old name."
+          }
+        }
+      ]
+    }
+  ]
+}

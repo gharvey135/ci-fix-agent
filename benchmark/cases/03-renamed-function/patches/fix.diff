@@ -1,0 +1,8 @@
+--- a/billing/checkout.py
++++ b/billing/checkout.py
+@@ -2,4 +2,4 @@
+ 
+ 
+ def checkout_total(cart, shipping_cents=0):
+-    return invoice.compute_total(cart) + shipping_cents
++    return invoice.calculate_total(cart) + shipping_cents

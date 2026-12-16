@@ -1,0 +1,8 @@
+--- a/stats/metrics.py
++++ b/stats/metrics.py
+@@ -1,3 +1,5 @@
+ def average(values):
+     """Mean of values, or None for an empty sequence."""
++    if not values:
++        return None
+     return sum(values) / len(values)

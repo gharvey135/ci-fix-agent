@@ -1,0 +1,10 @@
+--- a/shop/catalog.py
++++ b/shop/catalog.py
+@@ -1,5 +1,5 @@
+-from shop.text import slugfy
++from shop.text import slugify
+ 
+ 
+ def product_url(name):
+-    return f"/products/{slugfy(name)}"
++    return f"/products/{slugify(name)}"

@@ -1,0 +1,11 @@
+--- a/service/readiness.py
++++ b/service/readiness.py
+@@ -5,7 +5,7 @@
+     """Poll check() until it returns True or the timeout expires."""
+     deadline = time.monotonic() + timeout
+     while time.monotonic() < deadline:
+-        if not check():
++        if check():
+             return True
+         time.sleep(interval)
+     raise TimeoutError(f"service not ready after {timeout}s")

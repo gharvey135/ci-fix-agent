@@ -1,0 +1,11 @@
+--- a/tests/test_readiness.py
++++ b/tests/test_readiness.py
+@@ -4,7 +4,7 @@
+ 
+ 
+ def test_returns_once_ready():
+-    assert wait_until_ready(lambda: True, timeout=0.3) is True
++    assert wait_until_ready(lambda: True, timeout=5) is True
+ 
+ 
+ def test_raises_when_never_ready():

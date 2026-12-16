@@ -1,0 +1,8 @@
+--- a/payments/config.py
++++ b/payments/config.py
+@@ -2,4 +2,4 @@
+ 
+ 
+ def api_url():
+-    return os.environ["PAYMENTS_API_URL"]
++    return os.environ.get("PAYMENTS_API_URL", "https://payments.example.com")

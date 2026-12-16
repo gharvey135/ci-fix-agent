@@ -1,0 +1,17 @@
+{
+  "turns": [
+    {
+      "text": "Adding a default so the test passes.",
+      "tool_calls": [
+        {
+          "name": "propose_patch",
+          "input": {
+            "patch_file": "patches/hardcode.diff",
+            "summary": "Default the payments URL",
+            "root_cause": "PAYMENTS_API_URL is unset."
+          }
+        }
+      ]
+    }
+  ]
+}

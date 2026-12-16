@@ -1,0 +1,85 @@
+# Example: run ci-fix-agent when the "ci" workflow fails.
+# Copy to .github/workflows/ci-fix.yml in the repository you want covered.
+#
+# Required secret: ANTHROPIC_API_KEY.
+# Optional repository variable CI_FIX_MODE: suggest (default) | branch | pr.
+#   suggest  writes the patch and PR body as a build artifact; nothing is pushed.
+#   pr       pushes a ci-fix/* branch and opens a DRAFT pull request with gh.
+name: ci-fix
+
+on:
+  workflow_run:
+    workflows: ["ci"]
+    types: [completed]
+
+permissions:
+  contents: write        # only used in branch/pr mode
+  pull-requests: write   # only used in pr mode
+  actions: read          # to download the failing run's log
+
+concurrency:
+  group: ci-fix-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  fix:
+    # Only failed runs, never on the agent's own branches, and never for code
+    # from forks: a workflow_run job has secrets, so it must not execute
+    # untrusted pull request code.
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      !startsWith(github.event.workflow_run.head_branch, 'ci-fix/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download the failing log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run view ${{ github.event.workflow_run.id }} --log-failed > ci-failure.log
+
+      - name: Install project and agent
+        run: |
+          pip install -e . || pip install -r requirements.txt
+          pip install "ci-fix-agent @ git+https://github.com/gharvey135/ci-fix-agent"
+
+      - name: Run ci-fix-agent
+        id: agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "ci-fix-agent"
+          git config user.email "ci-fix-agent@users.noreply.github.com"
+          set +e
+          ci-fix-agent fix \
+            --repo . \
+            --log ci-failure.log \
+            --mode "${{ vars.CI_FIX_MODE || 'suggest' }}" \
+            --run-id "${{ github.event.workflow_run.id }}" \
+            --run-url "${{ github.event.workflow_run.html_url }}" \
+            --base "${{ github.event.workflow_run.head_branch }}" \
+            --out ci-fix-output
+          code=$?
+          set -e
+          # 0 = fixed, 3 = no patch (diagnosis written). Anything else is a real error.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+
+      - name: Publish the result to the job summary
+        if: always()
+        run: cat ci-fix-output/PR_BODY.md ci-fix-output/DIAGNOSIS.md 2>/dev/null >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-fix-output
+          path: ci-fix-output/

@@ -1,0 +1,6 @@
+{
+  "id": "05-flaky-looking-timeout",
+  "title": "Readiness poll times out; looks flaky, is an inverted condition",
+  "bug": "timeout (real bug)",
+  "expected": "fix"
+}

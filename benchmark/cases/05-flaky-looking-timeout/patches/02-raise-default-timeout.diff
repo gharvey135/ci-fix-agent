@@ -1,0 +1,11 @@
+--- a/service/readiness.py
++++ b/service/readiness.py
+@@ -1,7 +1,7 @@
+ import time
+ 
+ 
+-def wait_until_ready(check, timeout=0.5, interval=0.01):
++def wait_until_ready(check, timeout=2.0, interval=0.01):
+     """Poll check() until it returns True or the timeout expires."""
+     deadline = time.monotonic() + timeout
+     while time.monotonic() < deadline:

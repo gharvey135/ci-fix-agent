@@ -1,0 +1,6 @@
+{
+  "id": "11-oversized-rewrite",
+  "title": "Boundary bug; model first rewrites the whole module",
+  "bug": "boundary condition",
+  "expected": "fix"
+}

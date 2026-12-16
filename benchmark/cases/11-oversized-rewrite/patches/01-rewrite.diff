@@ -1,0 +1,89 @@
+--- a/inventory/stock.py
++++ b/inventory/stock.py
+@@ -1,31 +1,70 @@
+-DEFAULT_THRESHOLD = 10
++"""Inventory stock levels.
++
++Levels are a mapping of SKU to units on hand.
++"""
++
++from __future__ import annotations
++
++from collections.abc import MutableMapping
++
++DEFAULT_THRESHOLD: int = 10
++
++Levels = MutableMapping[str, int]
+ 
+ 
+-def units_on_hand(levels, sku):
+-    return levels.get(sku, 0)
++def units_on_hand(levels: Levels, sku: str) -> int:
++    """Units currently on hand for sku (0 if unknown)."""
++    return int(levels.get(sku, 0))
+ 
+ 
+-def reserve(levels, sku, qty):
+-    on_hand = units_on_hand(levels, sku)
+-    if qty > on_hand:
+-        raise ValueError(f"only {on_hand} of {sku} available")
+-    levels[sku] = on_hand - qty
+-    return levels[sku]
++def reserve(levels: Levels, sku: str, qty: int) -> int:
++    """Remove qty units of sku. Raises ValueError if not enough stock."""
++    available = units_on_hand(levels, sku)
++    if qty > available:
++        raise ValueError(f"only {available} of {sku} available")
++    remaining = available - qty
++    levels[sku] = remaining
++    return remaining
+ 
+ 
+-def restock(levels, sku, qty):
+-    levels[sku] = units_on_hand(levels, sku) + qty
+-    return levels[sku]
++def restock(levels: Levels, sku: str, qty: int) -> int:
++    """Add qty units of sku and return the new level."""
++    updated = units_on_hand(levels, sku) + qty
++    levels[sku] = updated
++    return updated
+ 
+ 
+-def reorder_needed(levels, sku, threshold=DEFAULT_THRESHOLD):
++def reorder_needed(levels: Levels, sku: str, threshold: int = DEFAULT_THRESHOLD) -> bool:
+     """True when stock is at or below the reorder threshold."""
+-    return units_on_hand(levels, sku) < threshold
++    return units_on_hand(levels, sku) <= threshold
+ 
+ 
+-def reorder_list(levels, threshold=DEFAULT_THRESHOLD):
++def reorder_list(levels: Levels, threshold: int = DEFAULT_THRESHOLD) -> list[str]:
++    """SKUs that need reordering, sorted."""
+     return sorted(sku for sku in levels if reorder_needed(levels, sku, threshold))
+ 
+ 
+-def total_units(levels):
++def total_units(levels: Levels) -> int:
++    """Total units across all SKUs."""
+     return sum(levels.values())
++
++
++def low_stock_report(levels: Levels, threshold: int = DEFAULT_THRESHOLD) -> str:
++    """Human-readable list of SKUs to reorder."""
++    skus = reorder_list(levels, threshold)
++    if not skus:
++        return "All SKUs above threshold."
++    lines = [f"- {sku}: {units_on_hand(levels, sku)} on hand" for sku in skus]
++    return "Reorder:\n" + "\n".join(lines)
++
++
++__all__ = [
++    "DEFAULT_THRESHOLD",
++    "units_on_hand",
++    "reserve",
++    "restock",
++    "reorder_needed",
++    "reorder_list",
++    "total_units",
++    "low_stock_report",
++]

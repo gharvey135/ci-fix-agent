@@ -1,0 +1,6 @@
+{
+  "id": "03-renamed-function",
+  "title": "Caller still uses a function's old name after a refactor",
+  "bug": "renamed function",
+  "expected": "fix"
+}

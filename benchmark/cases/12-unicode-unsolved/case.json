@@ -1,0 +1,6 @@
+{
+  "id": "12-unicode-unsolved",
+  "title": "Composed vs decomposed Unicode names; scripted model never finds the fix",
+  "bug": "unicode normalization",
+  "expected": "fix"
+}
