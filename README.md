@@ -225,16 +225,6 @@ Full per-case output, including every rejected attempt: [`benchmark/results/`](b
 - **No unreviewed merges.** The default mode writes artifacts only. `--mode pr` opens a draft PR that a person must promote. The Actions example refuses to run on fork code, because a `workflow_run` job has access to secrets.
 - **Model output is never executed as code by the harness.** Patches are parsed and applied by `patch.py`; `run_tests` accepts pytest node ids only and rejects anything that looks like a flag.
 
-## Limitations
-
-- Python and pytest only. The parser reads mypy and ruff output, but the agent only repairs failures it can reproduce with pytest; lint-only failures get a diagnosis.
-- Claude Sonnet 5.5 solves the whole benchmark, so the real-model fixed rate is a ceiling on an easy set, not a prediction for real repositories. Twelve small, single-bug repositories; real failures are messier: multiple causes, slow suites, services the tests depend on.
-- The guardrails have only been tested against scripted bad patches. The real model never produced one on this set.
-- Workspaces are full copies. That is fine for small repos; large monorepos would want `git worktree` and targeted test selection.
-- The socket guard only covers Python code in the test process. Subprocesses and native extensions are not covered without container-level isolation.
-- The default policy forbids `pyproject.toml` and requirements files, so dependency fixes always go to a human. That is deliberate but will be too strict for some teams.
-- Flaky tests that fail in CI but pass in the sandbox are reported as not reproducible. The agent does not retry or quarantine them.
-
 Problem framing inspired by "Design a Coding Agent That Fixes Failing CI Runs" in priyankavergadia/fde-cookbook (https://github.com/priyankavergadia/fde-cookbook). Implementation is original.
 
 Built by Georgia Harvey.
