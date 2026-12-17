@@ -68,8 +68,10 @@ Code map:
 
 ## Quickstart
 
+Requires Python 3.11 or newer.
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
 # Tests (no network, no API key)
@@ -91,7 +93,7 @@ cat ci-fix-output/PR_BODY.md
 With a real model, on your own repository:
 
 ```bash
-ant auth login            # or: export ANTHROPIC_API_KEY=...
+export ANTHROPIC_API_KEY=...   # the Anthropic model reads the key from this variable
 ci-fix-agent fix --repo . --log failing-run.log            # suggest only
 ci-fix-agent fix --repo . --log failing-run.log --mode pr  # branch + draft PR via gh
 ```
