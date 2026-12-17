@@ -1,0 +1,8 @@
+--- a/tax/vat.py
++++ b/tax/vat.py
+@@ -6,4 +6,4 @@
+ def add_vat(net, country):
+     """Gross price including VAT."""
+     rate = RATES[country]
+-    return round(net * rate, 2)
++    return round(net * (1 + rate), 2)
